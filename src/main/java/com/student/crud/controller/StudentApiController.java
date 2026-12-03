@@ -43,7 +43,7 @@ public class StudentApiController {
     @GetMapping("/statistics")
     public ResponseEntity<?> getStatistics() {
         Map<String, Object> stats = new HashMap<>();
-        stats.put("totalStudents", studentRepository.count());
+        stats.put("totalCustomers", studentRepository.count());
         stats.put("contributorStudentId", "73740");
         return ResponseEntity.ok(stats);
     }
