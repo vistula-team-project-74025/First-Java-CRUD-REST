@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/students")
@@ -35,6 +37,15 @@ public class StudentApiController {
             return studentRepository.findByNameContainingIgnoreCase(name.trim());
         }
         return studentRepository.findAll();
+    }
+
+    // GET /api/students/statistics -> statistics endpoint (200)
+    @GetMapping("/statistics")
+    public ResponseEntity<?> getStatistics() {
+        Map<String, Object> stats = new HashMap<>();
+        stats.put("totalStudents", studentRepository.count());
+        stats.put("contributorStudentId", "73740");
+        return ResponseEntity.ok(stats);
     }
 
     // GET /api/students/{id} -> one student (200, or 404)
